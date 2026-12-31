@@ -45,7 +45,8 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 sh '''
-                    kubectl set image deployment/employee-deployment                       employee-container=$DOCKER_IMAGE:$BUILD_NUMBER                       --dry-run=client -o yaml | kubectl apply -f -
+                    kubectl get nodes
+                    kubectl set image deployment/employee-deployment employee-container=$DOCKER_IMAGE:$BUILD_NUMBER                       --dry-run=client -o yaml | kubectl apply -f -
                     kubectl rollout status deployment/employee-deployment --timeout=180s
                 '''
             }
